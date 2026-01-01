@@ -1,4 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FormatMe
+
+FormatMe is a dual-purpose productivity tool built with [Next.js](https://nextjs.org), designed to help content creators clean up links and format posts for social media.
+
+## Features
+
+### 1. Link Stripper (`/`)
+Quickly convert Markdown-formatted links into clean, plain text.
+- **Input:** `[Link Text](https://example.com)`
+- **Output:** `Link Text https://example.com`
+- **Use Case:** Perfect for cleaning up newsletters or copied content where you want to keep the URL visible but remove the Markdown syntax.
+
+### 2. Twitter/X Formatter (`/twitter`)
+A "Power Editor" for composing long-form posts for X (Twitter).
+- **Rich Text Styles:** Convert plain text to Unicode **Bold**, *Italic*, `Monospace`, and *Script* to stand out on the timeline.
+- **Emoji Sidebar:** Dedicated side panel with popular emojis for quick insertion.
+- **Character Counter:** Tracks your text length against the 25,000 character limit for Premium posts.
+- **History System:** Robust custom Undo/Redo (`Ctrl+Z`, `Ctrl+Y`) that tracks text changes and formatting steps.
+
+## Tech Stack
+- **Framework:** Next.js 15 (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React / SVG
 
 ## Getting Started
 
@@ -10,27 +33,15 @@ npm run dev
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/app/page.tsx` - Link Stripper (Home)
+- `src/app/twitter/page.tsx` - Twitter Formatter logic
+- `src/components/Navbar.tsx` - Main navigation
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT
