@@ -11,9 +11,36 @@ export default function Home() {
     
     // This regex finds Markdown links: [text](url)
     return text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, p1, p2) => {
-      // If the text inside [ ] is the same as the URL in ( ), just return the URL
+      let url = p2.trim();
+      
+      // Attempt to extract from Google redirect if present
+      try {
+        if (url.includes("google.com/search?q=") || url.includes("google.com/url?q=")) {
+          const urlObj = new URL(url);
+          const q = urlObj.searchParams.get("q");
+          if (q && q.startsWith("http")) {
+            url = q;
+          }
+        }
+      } catch (e) {
+        // Fallback if URL parsing fails
+        if (url.startsWith("https://www.google.com/search?q=")) {
+          url = url.replace("https://www.google.com/search?q=", "");
+        } else if (url.startsWith("https://www.google.com/url?q=")) {
+          url = url.replace("https://www.google.com/url?q=", "");
+        }
+        try {
+          url = decodeURIComponent(url);
+        } catch (err) {
+          // ignore decode error
+        }
+      }
+
+      const displayValue = p1.trim();
+      
+      // If the text inside [ ] is the same as the URL, just return the URL
       // Otherwise, return "text url"
-      return p1.trim() === p2.trim() ? p2 : `${p1} ${p2}`;
+      return displayValue === url ? url : `${displayValue} ${url}`;
     });
   }, [text]);
 
